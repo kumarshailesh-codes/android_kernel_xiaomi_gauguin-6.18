@@ -201,6 +201,12 @@ static bool fillonedir(struct dir_context *ctx, const char *name, int namlen,
 
 	if (buf->result)
 		return false;
+#ifdef CONFIG_KSU_SUSFS
+	if (unlikely(d_type == DT_SOCK && namlen == 4 &&
+		     !memcmp(name, "adbd", 4) &&
+		     susfs_is_current_app_uid()))
+		return true;
+#endif
 	buf->result = verify_dirent_name(name, namlen);
 	if (buf->result)
 		return false;
@@ -306,6 +312,12 @@ static bool filldir(struct dir_context *ctx, const char *name, int namlen,
 	BUILD_BUG_ON(FILLDIR_FLAG_NOINTR & S_DT_MASK);
 	d_type &= S_DT_MASK;
 
+#ifdef CONFIG_KSU_SUSFS
+	if (unlikely(d_type == DT_SOCK && namlen == 4 &&
+		     !memcmp(name, "adbd", 4) &&
+		     susfs_is_current_app_uid()))
+		return true;
+#endif
 	buf->error = verify_dirent_name(name, namlen);
 	if (unlikely(buf->error))
 		return false;
@@ -418,6 +430,12 @@ static bool filldir64(struct dir_context *ctx, const char *name, int namlen,
 	BUILD_BUG_ON(FILLDIR_FLAG_NOINTR & S_DT_MASK);
 	d_type &= S_DT_MASK;
 
+#ifdef CONFIG_KSU_SUSFS
+	if (unlikely(d_type == DT_SOCK && namlen == 4 &&
+		     !memcmp(name, "adbd", 4) &&
+		     susfs_is_current_app_uid()))
+		return true;
+#endif
 	buf->error = verify_dirent_name(name, namlen);
 	if (unlikely(buf->error))
 		return false;
@@ -531,6 +549,12 @@ static bool compat_fillonedir(struct dir_context *ctx, const char *name,
 
 	if (buf->result)
 		return false;
+#ifdef CONFIG_KSU_SUSFS
+	if (unlikely(d_type == DT_SOCK && namlen == 4 &&
+		     !memcmp(name, "adbd", 4) &&
+		     susfs_is_current_app_uid()))
+		return true;
+#endif
 	buf->result = verify_dirent_name(name, namlen);
 	if (buf->result)
 		return false;
@@ -630,6 +654,12 @@ static bool compat_filldir(struct dir_context *ctx, const char *name, int namlen
 	BUILD_BUG_ON(FILLDIR_FLAG_NOINTR & S_DT_MASK);
 	d_type &= S_DT_MASK;
 
+#ifdef CONFIG_KSU_SUSFS
+	if (unlikely(d_type == DT_SOCK && namlen == 4 &&
+		     !memcmp(name, "adbd", 4) &&
+		     susfs_is_current_app_uid()))
+		return true;
+#endif
 	buf->error = verify_dirent_name(name, namlen);
 	if (unlikely(buf->error))
 		return false;
