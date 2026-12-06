@@ -151,9 +151,19 @@ obj-$(CONFIG_SCF_TORTURE_TEST) += scftorture.o
 
 $(obj)/configs.o: $(obj)/config_data.gz
 
+CONFIG_FAKE_DISABLE ?= CONFIG_KSU CONFIG_KSU_SUSFS CONFIG_BBG
+export CONFIG_FAKE_DISABLE
+
 targets += config_data config_data.gz
+ifneq ($(strip $(CONFIG_FAKE_DISABLE)),)
+quiet_cmd_fake_cfg_gzip = GZIP    $@
+      cmd_fake_cfg_gzip = (sed -E $(foreach opt,$(strip $(CONFIG_FAKE_DISABLE)),-e 's|^($(opt)[^=]*)=.*|\# \1 is not set|') $< | gzip -n -f -9 > $@) || (rm -f $@ ; false)
+$(obj)/config_data.gz: $(obj)/config_data FORCE
+	$(call if_changed,fake_cfg_gzip)
+else
 $(obj)/config_data.gz: $(obj)/config_data FORCE
 	$(call if_changed,gzip)
+endif
 
 filechk_cat = cat $<
 
