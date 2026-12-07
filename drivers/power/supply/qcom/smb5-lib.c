@@ -2587,6 +2587,9 @@ int smblib_set_prop_input_suspend(struct smb_charger *chg,
 {
 	int rc;
 
+	if (val->intval != 0 && val->intval != 1)
+		return -EINVAL;
+
 	/* vote 0mA when suspended */
 	rc = vote(chg->usb_icl_votable, USER_VOTER, (bool)val->intval, 0);
 	if (rc < 0) {
@@ -9701,6 +9704,7 @@ int smblib_init(struct smb_charger *chg)
 	int rc = 0;
 
 	mutex_init(&chg->smb_lock);
+	mutex_init(&chg->bypass_lock);
 	mutex_init(&chg->irq_status_lock);
 	mutex_init(&chg->dcin_aicl_lock);
 	mutex_init(&chg->dpdm_lock);

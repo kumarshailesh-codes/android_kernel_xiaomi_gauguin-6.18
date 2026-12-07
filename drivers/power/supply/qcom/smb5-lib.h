@@ -34,6 +34,7 @@ enum print_reason {
 
 #define DEFAULT_VOTER			"DEFAULT_VOTER"
 #define USER_VOTER			"USER_VOTER"
+#define BYPASS_VOTER			"BYPASS_VOTER"
 #define PD_VOTER			"PD_VOTER"
 #define DCP_VOTER			"DCP_VOTER"
 #define QC_VOTER			"QC_VOTER"
@@ -469,6 +470,7 @@ struct smb_charger {
 
 	/* locks */
 	struct mutex		smb_lock;
+	struct mutex		bypass_lock;
 	struct mutex		ps_change_lock;
 	struct mutex		irq_status_lock;
 	struct mutex		dcin_aicl_lock;

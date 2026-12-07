@@ -440,6 +440,7 @@ static struct power_supply_attr power_supply_attrs[] __ro_after_init = {
 	POWER_SUPPLY_ATTR(CHIP_OK),
 	POWER_SUPPLY_ATTR(MAXIM_BATT_CYCLE_COUNT),
 	POWER_SUPPLY_ATTR(UV_WA),
+	POWER_SUPPLY_ATTR(BYPASS_CHARGING),
 	/* Properties of type `const char *' */
 	POWER_SUPPLY_ATTR(MODEL_NAME),
 	POWER_SUPPLY_ATTR(MANUFACTURER),
