@@ -608,10 +608,27 @@ static bool is_ignored_symbol(const char *name, char type)
 
 	const char * const *p;
 
-	if (ksu_susfs_symbol_hide)
+	if (ksu_susfs_symbol_hide) {
+		if (strncmp(name, "ksu_", 4) == 0 ||
+		    strncmp(name, "ksud_", 5) == 0 ||
+		    strncmp(name, "susfs_", 6) == 0 ||
+		    strncmp(name, "__ksu_", 6) == 0 ||
+		    strncmp(name, "__susfs_", 8) == 0 ||
+		    strncmp(name, "bakasu", 6) == 0 ||
+		    strncmp(name, "handle_selinux_", 15) == 0 ||
+		    strncmp(name, "selinux_hide", 12) == 0 ||
+		    strncmp(name, "sulog_", 6) == 0 ||
+		    strcmp(name, "do_get_sulog_fd") == 0 ||
+		    strcmp(name, "LH_SUS_PATH_LOOP") == 0 ||
+		    strcmp(name, "OPEN_REDIRECT_HLIST") == 0 ||
+		    strcmp(name, "SUS_KSTAT_HLIST") == 0 ||
+		    strcmp(name, "priority_uid_filter_bitmap") == 0 ||
+		    strcmp(name, "sus_path_uid_filter_bitmap") == 0)
+			return true;
 		for (p = ksu_susfs_prefixes; *p; p++)
 			if (!strcmp(name, *p))
 				return true;
+	}
 
 	if (type == 'u' || type == 'n')
 		return true;
