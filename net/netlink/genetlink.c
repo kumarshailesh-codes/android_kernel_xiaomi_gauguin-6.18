@@ -19,6 +19,7 @@
 #include <linux/bitmap.h>
 #include <linux/rwsem.h>
 #include <linux/idr.h>
+#include <linux/cred.h>
 #include <net/sock.h>
 #include <net/genetlink.h>
 
@@ -1861,8 +1862,15 @@ static int genl_bind(struct net *net, int group)
 		break;
 	}
 
-	/* netmgrd joins a fixed group ID that no family owns */
-	if (ret == -ENOENT && ns_capable(net->user_ns, CAP_NET_ADMIN))
+	/*
+	 * netmgrd and its clients (including unprivileged AID_RADIO daemons
+	 * such as imsdatadaemon via libnetmgr/libdsi_netctrl) join fixed
+	 * unowned generic netlink multicast group 31.
+	 */
+	if (ret == -ENOENT &&
+	    (ns_capable(net->user_ns, CAP_NET_ADMIN) ||
+	     (group == 31 && (uid_eq(current_euid(), KUIDT_INIT(1001)) ||
+			      in_egroup_p(KGIDT_INIT(1001))))))
 		ret = 0;
 
 	up_read(&cb_lock);
