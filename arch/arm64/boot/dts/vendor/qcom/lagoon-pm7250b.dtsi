@@ -1,3 +1,4 @@
+#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
 // SPDX-License-Identifier: GPL-2.0-only
 /*
  * PM7250B from msm-4.19 pm7250b.dtsi: ADC channel macros use their msm-5.4
@@ -383,6 +384,7 @@
 				label = "smb1390_therm";
 				qcom,hw-settle-time = <200>;
 				qcom,pre-scaling = <1 1>;
+				qcom,scale-fn-type = <ADC_SCALE_HW_CALIB_PM5_SMB1398_TEMP>;
 			};
 
 			chg_sbux@99 {
@@ -481,6 +483,17 @@
 };
 
 &pm7250b_gpios {
+	smb_stat {
+		smb_stat_default: smb_stat_default {
+			pins = "gpio6";
+			function = "normal";
+			input-enable;
+			bias-pull-up;
+			qcom,pull-up-strength = <PMIC_GPIO_PULL_UP_30>;
+			power-source = <0>;
+		};
+	};
+
 	backlight_therm {
 		backlight_therm_default: backlight_therm_default {
 			pins = "gpio12";

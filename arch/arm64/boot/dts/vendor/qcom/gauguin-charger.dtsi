@@ -2,6 +2,7 @@
 
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/iio/qcom,spmi-vadc.h>
+#include <dt-bindings/interrupt-controller/irq.h>
 
 &soc {
 	gauguin_batterydata: qcom,battery-data {
@@ -161,4 +162,126 @@
 		95 10
 		99 5>;
 	qcom,qg-fast-chg-config;
+};
+
+&tlmm {
+	onewire_gpio_active: onewire_gpio_active {
+		mux {
+			pins = "gpio11";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio11";
+			drive-strength = <2>;
+			bias-pull-up;
+		};
+	};
+
+	onewire_gpio_sleep: onewire_gpio_sleep {
+		mux {
+			pins = "gpio11";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio11";
+			drive-strength = <2>;
+			bias-pull-up;
+		};
+	};
+};
+
+&soc {
+	onewire_gpio: onewire_gpio {
+		compatible = "xiaomi,onewire_gpio";
+		label = "xm_onewire";
+		xiaomi,version = <1>;
+		xiaomi,ow_gpio = <&tlmm 11 0x00>;
+		xiaomi,gpio_number = <11>;
+		mi,onewire-gpio-cfg-addr = <0x0f10b000 0x4>;
+		pinctrl-names = "onewire_active", "onewire_sleep";
+		pinctrl-0 = <&onewire_gpio_active>;
+		pinctrl-1 = <&onewire_gpio_sleep>;
+		status = "ok";
+	};
+
+	maxim_ds28e16: maxim_ds28e16 {
+		compatible = "maxim,ds28e16";
+		label = "max_ds28e16";
+		maxim,version = <1>;
+		status = "ok";
+	};
+};
+
+&qupv3_se10_i2c {
+	smb1396: qcom,smb1396@34 {
+		compatible = "qcom,i2c-pmic";
+		reg = <0x34>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		interrupt-controller;
+		#interrupt-cells = <3>;
+		qcom,periph-map = <0x6 0x26 0x27>;
+		interrupt-parent = <&spmi_bus>;
+		interrupts = <0x2 0xc5 0x0 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-names = "smb1396";
+		pinctrl-names = "default";
+		pinctrl-0 = <&smb_stat_default>;
+		qcom,enable-toggle-stat;
+		status = "ok";
+
+		smb1396_revid: qcom,revid {
+			compatible = "qcom,qpnp-revid";
+			reg = <0x100>;
+		};
+
+		smb1396_div2_cp_master: qcom,div2_cp {
+			compatible = "qcom,smb1396-div2-cp-master";
+			qcom,pmic-revid = <&smb1396_revid>;
+			io-channels = <&pm7250b_vadc ADC5_AMUX_THM2>;
+			io-channel-names = "die_temp";
+			interrupts = <0x26 0x1 IRQ_TYPE_EDGE_RISING>,
+				     <0x26 0x3 IRQ_TYPE_EDGE_RISING>,
+				     <0x26 0x5 IRQ_TYPE_EDGE_RISING>,
+				     <0x26 0x7 IRQ_TYPE_EDGE_RISING>,
+				     <0x27 0x5 IRQ_TYPE_EDGE_RISING>,
+				     <0x27 0x6 IRQ_TYPE_EDGE_RISING>,
+				     <0x27 0x7 IRQ_TYPE_EDGE_RISING>;
+			interrupt-names = "temp-shdwn",
+					  "div2-irev",
+					  "usbin-uv",
+					  "usbin-ov",
+					  "div2-ilim",
+					  "div2-win-uv",
+					  "div2-win-ov";
+			qcom,parallel-input-mode = <1>;
+			qcom,parallel-output-mode = <2>;
+			qcom,div2-cp-min-ilim-ua = <750000>;
+			status = "ok";
+		};
+	};
+
+	bq25970-standalone@66 {
+		compatible = "ti,bq2597x-standalone";
+		reg = <0x66>;
+		ti,bq2597x,bat-ovp-alarm-disable;
+		ti,bq2597x,bat-ocp-disable;
+		ti,bq2597x,bat-ocp-alarm-disable;
+		ti,bq2597x,bat-ucp-alarm-disable;
+		ti,bq2597x,bat-ucp-disable;
+		ti,bq2597x,bat-therm-disable;
+		ti,bq2597x,bus-therm-disable;
+		ti,bq2597x,die-therm-disable;
+		ti,bq2597x,bat-ovp-threshold = <4525>;
+		ti,bq2597x,bat-ovp-alarm-threshold = <4525>;
+		ti,bq2597x,bus-ovp-threshold = <12000>;
+		ti,bq2597x,bus-ovp-alarm-threshold = <11000>;
+		ti,bq2597x,bus-ocp-threshold = <3750>;
+		ti,bq2597x,bus-ocp-alarm-threshold = <3500>;
+		ti,bq2597x,bat-therm-threshold = <0x15>;
+		ti,bq2597x,bus-therm-threshold = <0x15>;
+		ti,bq2597x,die-therm-threshold = <145>;
+		ti,bq2597x,ac-ovp-threshold = <14>;
+	};
 };

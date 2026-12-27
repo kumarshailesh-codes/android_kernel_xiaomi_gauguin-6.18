@@ -1,0 +1,4 @@
+obj-$(CONFIG_ONEWIRE_GPIO) += onewire_gpio.o
+obj-$(CONFIG_BATT_VERIFY_BY_DS28E16) += ucl_sha3.o sha384_software.o ds28e16.o
+
+CFLAGS_sha384_software.o += -Wno-frame-larger-than

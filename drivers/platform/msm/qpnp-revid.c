@@ -246,6 +246,9 @@ static int qpnp_revid_probe(struct platform_device *pdev)
 	option4 = (pmic_status >> 6) & 0x3;
 
 	build_pmic_string(pmic_string, PMIC_STRING_MAXLENGTH,
+			  (pdev->dev.parent &&
+			   of_device_is_compatible(pdev->dev.parent->of_node,
+						   "qcom,i2c-pmic")) ? 0 :
 			  to_spmi_device(pdev->dev.parent)->usid,
 			pmic_subtype, rev1, rev2, rev3, rev4);
 	pr_info("%s options: %d, %d, %d, %d\n",

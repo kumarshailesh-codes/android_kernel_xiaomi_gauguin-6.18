@@ -83,7 +83,6 @@ static bool is_ignored_symbol(const char *name, char type)
 
 	/* KernelSU / susfs symbols, will be removed in compile time when the feature is enabled. */
 	static const char * const ksu_susfs_prefixes[] = {
-		"__initcall__kmod_kernelsu__355_187_kernelsu_init6",
 		"__kcfi_typeid_allowed_for_su",
 		"__kcfi_typeid_always_allow",
 		"__kcfi_typeid_apply_kernelsu_rules",
@@ -139,6 +138,10 @@ static bool is_ignored_symbol(const char *name, char type)
 		"anon_ksu_ioctl",
 		"anon_ksu_release",
 		"apply_kernelsu_rules",
+		"apply_kernelsu_rules._alloc_tag",
+		"apply_kernelsu_rules._alloc_tag_cntr",
+		"setup_ksu_cred_selinux",
+		"setup_ksu_cred_session_keyring",
 		"backup_sepolicy",
 		"block_modules",
 		"block_modules_param_ops",
@@ -618,6 +621,8 @@ static bool is_ignored_symbol(const char *name, char type)
 		    strncmp(name, "handle_selinux_", 15) == 0 ||
 		    strncmp(name, "selinux_hide", 12) == 0 ||
 		    strncmp(name, "sulog_", 6) == 0 ||
+		    strncmp(name, "__initcall__kmod_kernelsu__", 27) == 0 ||
+		    strncmp(name, "__initstub__kmod_kernelsu__", 27) == 0 ||
 		    strcmp(name, "do_get_sulog_fd") == 0 ||
 		    strcmp(name, "LH_SUS_PATH_LOOP") == 0 ||
 		    strcmp(name, "OPEN_REDIRECT_HLIST") == 0 ||

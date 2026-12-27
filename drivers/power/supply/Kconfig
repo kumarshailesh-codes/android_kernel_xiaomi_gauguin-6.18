@@ -1112,5 +1112,6 @@ config QTI_BATTERY_CHARGER
 	  called qti_battery_charger.
 
 source "drivers/power/supply/qcom/Kconfig"
+source "drivers/power/supply/maxim/Kconfig"
 
 endif # POWER_SUPPLY
