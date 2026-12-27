@@ -2212,8 +2212,10 @@ static int __sdhci_msm_check_write(struct sdhci_host *host, u16 val, int reg)
 
 	switch (reg) {
 	case SDHCI_HOST_CONTROL2:
-		req_type = (val & SDHCI_CTRL_VDD_180) ? REQ_IO_LOW :
-			REQ_IO_HIGH;
+		if ((val & SDHCI_CTRL_VDD_180) !=
+		    (readw_relaxed(host->ioaddr + reg) & SDHCI_CTRL_VDD_180))
+			req_type = (val & SDHCI_CTRL_VDD_180) ? REQ_IO_LOW :
+				REQ_IO_HIGH;
 		break;
 	case SDHCI_SOFTWARE_RESET:
 		if (host->pwr && (val & SDHCI_RESET_ALL))

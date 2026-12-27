@@ -208,7 +208,7 @@ static int qcom_ddr_stats_show(struct seq_file *s, void *d)
 		 *
 		 * Sent every time to read latest data.
 		 */
-		ret = qmp_send(qcom_stats_qmp, "{class: ddr, action: freqsync}");
+		ret = qmp_send(qcom_stats_qmp, "{class: ddr, action: freqsync}", sizeof("{class: ddr, action: freqsync}") - 1);
 		if (ret)
 			return ret;
 	}

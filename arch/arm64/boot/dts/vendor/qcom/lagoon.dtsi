@@ -717,6 +717,11 @@
 		hwlocks = <&tcsr_mutex 3>;
 	};
 
+	rpmh_stats: rpmh-stats@c3f0000 {
+		compatible = "qcom,rpmh-stats";
+		reg = <0x0c3f0000 0x400>;
+	};
+
 	qmp_aop: qcom,qmp-aop@c300000 {
 		compatible = "qcom,qmp-mbox";
 		reg = <0xc300000 0x1000>;
