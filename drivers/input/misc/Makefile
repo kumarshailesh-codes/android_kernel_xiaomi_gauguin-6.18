@@ -101,3 +101,4 @@ obj-$(CONFIG_INPUT_QPNP_POWER_ON)       += qpnp-power-on.o
 obj-$(CONFIG_INPUT_QCOM_HV_HAPTICS)	+= qcom-hv-haptics.o
 obj-$(CONFIG_RBS_FPS_MMI)		+= rbs_fps_mmi/
 obj-$(CONFIG_INPUT_AW8624_HAPTIC)	+= aw8624_haptic/
+obj-$(CONFIG_INPUT_VOL_COMBO_RESET)	+= vol_combo_reset.o

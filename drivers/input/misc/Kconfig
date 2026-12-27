@@ -1023,6 +1023,13 @@ config HAPTIC_POWER_ON
 	  QTI high voltage haptics at the end of its probe, as the Motorola
 	  5.4 kernels did.
 
+config INPUT_VOL_COMBO_RESET
+	bool "Volume Up + Down long-hold emergency reboot"
+	depends on INPUT
+	help
+	  Triggers emergency_restart() when KEY_VOLUMEUP and KEY_VOLUMEDOWN
+	  on qpnp_pon/gpio-keys are held simultaneously for 7 seconds.
+
 source "drivers/input/misc/rbs_fps_mmi/Kconfig"
 
 endif
