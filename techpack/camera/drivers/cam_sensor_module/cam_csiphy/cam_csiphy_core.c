@@ -657,7 +657,7 @@ static int cam_csiphy_cphy_data_rate_config(
 		(csiphy_device->ctrl_reg->data_rates_settings_table == NULL)) {
 		CAM_DBG(CAM_CSIPHY,
 			"Data rate specific register table not found");
-		return -EINVAL;
+		return 0;
 	}
 
 	phy_data_rate = csiphy_device->csiphy_info[idx].data_rate;
