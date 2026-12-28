@@ -1654,11 +1654,11 @@ err_pinctrl_get:
 static void nvt_switch_mode_work(struct work_struct *work)
 {
 	NVT_LOG("%s double click wakeup", ts->db_wakeup ? "ENABLE" : "DISABLE");
-	if (ts->ic_state <= NVT_IC_SUSPEND_OUT && ts->ic_state != NVT_IC_INIT ) {
+	if (ts->ic_state <= NVT_IC_SUSPEND_OUT && ts->ic_state != NVT_IC_INIT) {
 		ts->gesture_command_delayed = ts->db_wakeup;
 		NVT_ERR("Panel off, don't set dbclick gesture flag util panel on");
 		ts->db_wakeup = 0;
-	} else  if (ts->ic_state >= NVT_IC_RESUME_IN){
+	} else {
 		dsi_panel_doubleclick_enable(!!ts->db_wakeup);
 	}
 }
@@ -1914,6 +1914,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	nvt_match_fw();
 
 #if WAKEUP_GESTURE
+	device_init_wakeup(&client->dev, 1);
 	device_init_wakeup(&ts->input_dev->dev, 1);
 #endif
 	ts->ic_state = NVT_IC_INIT;
@@ -2030,6 +2031,7 @@ err_create_nvt_fwu_wq_failed:
 err_create_nvt_lockdown_wq_failed:
 	pm_relax(&client->dev);
 #if WAKEUP_GESTURE
+	device_init_wakeup(&client->dev, 0);
 	device_init_wakeup(&ts->input_dev->dev, 0);
 #endif
 	free_irq(client->irq, ts);
@@ -2099,6 +2101,7 @@ static void nvt_ts_remove(struct spi_device *client)
 #endif
 
 #if WAKEUP_GESTURE
+	device_init_wakeup(&client->dev, 0);
 	device_init_wakeup(&ts->input_dev->dev, 0);
 #endif
 
@@ -2148,6 +2151,7 @@ static void nvt_ts_shutdown(struct spi_device *client)
 #endif /* #if NVT_TOUCH_ESD_PROTECT */
 
 #if WAKEUP_GESTURE
+	device_init_wakeup(&client->dev, 0);
 	device_init_wakeup(&ts->input_dev->dev, 0);
 #endif
 }

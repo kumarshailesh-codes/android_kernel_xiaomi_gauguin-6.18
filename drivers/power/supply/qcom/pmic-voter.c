@@ -551,11 +551,14 @@ int vote_override(struct votable *votable, const char *override_client,
 			votable->override_client = override_client;
 			votable->override_result = val;
 		}
-	} else {
+	} else if (votable->override_result != -EINVAL &&
+		   votable->override_client &&
+		   !strcmp(votable->override_client, override_client)) {
+		votable->override_client = NULL;
+		votable->override_result = -EINVAL;
 		rc = votable->callback(votable, votable->data,
 			votable->effective_result,
 			get_client_str(votable, votable->effective_client_id));
-		votable->override_result = -EINVAL;
 	}
 
 out:
